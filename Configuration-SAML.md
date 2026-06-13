@@ -44,6 +44,7 @@ Content-Type: application/json
   "enableAllFolders": false,
   "enabledFolders": [],
   "adminRoles": ["jellyfin-admins"],
+  "preserveAdminPermissions": false,
   "roles": ["jellyfin-users"],
   "enableFolderRoles": false,
   "enableLiveTvRoles": false,
@@ -67,6 +68,7 @@ Content-Type: application/json
 | `enableAllFolders` | bool | Grants access to all libraries |
 | `enabledFolders` | string[] | Library IDs to grant access to |
 | `adminRoles` | string[] | SAML roles that grant admin privileges |
+| `preserveAdminPermissions` | bool | When true, SAML can grant admin privileges but will not revoke admin from existing admins if an admin role is missing. Defaults to false. |
 | `roles` | string[] | Required SAML roles to allow login (empty = allow all) |
 | `enableFolderRoles` | bool | Enables role-to-folder mapping |
 | `folderRoleMapping` | array | Array of `{ "role": "...", "folders": ["lib-id"] }` |
@@ -79,6 +81,12 @@ Content-Type: application/json
 | `schemeOverride` | string | URL scheme override for redirect URI |
 | `portOverride` | int | Port override for redirect URI |
 | `canonicalLinks` | object | Maps provider IDs to Jellyfin user IDs |
+
+## Administrator Permissions
+
+When `enableAuthorization` is enabled, administrator status is managed from `adminRoles` by default. If an existing administrator logs in and does not match an admin role, the plugin can revoke the administrator flag.
+
+Set `preserveAdminPermissions` to `true` if you want SAML logins to elevate matching users to administrator but never demote accounts that are already administrators. This is useful when SAML role attributes can be missing or inconsistent, but it means SAML is no longer the strict source of truth for administrator removal.
 
 ## Getting Your Certificate
 
