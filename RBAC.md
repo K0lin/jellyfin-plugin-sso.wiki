@@ -85,6 +85,7 @@ The plugin **reapplies permissions on every login** when **Enable Authorization 
 
 - Role changes in the IdP take effect on the user's next login
 - Manual permission changes in Jellyfin will be overwritten on the next SSO login
+- Managed permissions are persisted through Jellyfin's user policy path, the same mechanism used by the Jellyfin dashboard
 
 If you want to manage permissions manually in Jellyfin, uncheck **Enable Authorization by Plugin** and set permissions through the Jellyfin admin UI instead.
 
