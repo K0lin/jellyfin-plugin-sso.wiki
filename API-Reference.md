@@ -42,6 +42,7 @@ Generate an API key in Jellyfin under **Administration → API Keys**.
   "enableAllFolders": false,
   "enabledFolders": [],
   "adminRoles": ["jellyfin-admins"],
+  "preserveAdminPermissions": false,
   "roles": ["jellyfin-users"],
   "roleClaim": "groups",
   "oidScopes": ["groups"],
@@ -63,6 +64,8 @@ Generate an API key in Jellyfin under **Administration → API Keys**.
   "portOverride": null
 }
 ```
+
+`preserveAdminPermissions` defaults to `false`. With the default strict behavior, admin status is removed when `enableAuthorization` is enabled and the login does not match an admin role. Set it to `true` to allow SSO roles to elevate administrators without demoting accounts that are already administrators.
 
 ---
 
@@ -87,6 +90,33 @@ Generate an API key in Jellyfin under **Administration → API Keys**.
 | `GET` | `/sso/SAML/Get` | API key + elevated | List all SAML provider configurations. |
 | `GET` | `/sso/SAML/GetNames` | None | List SAML provider names (public). |
 
+### Add/Update SAML Provider — Request Body
+
+```json
+{
+  "samlEndpoint": "https://your-idp.example.com/saml/metadata",
+  "samlClientId": "jellyfin",
+  "samlCertificate": "<base64-encoded-x509-certificate>",
+  "enabled": true,
+  "enableAuthorization": true,
+  "enableAllFolders": false,
+  "enabledFolders": [],
+  "adminRoles": ["jellyfin-admins"],
+  "preserveAdminPermissions": false,
+  "roles": ["jellyfin-users"],
+  "enableFolderRoles": false,
+  "folderRoleMapping": [],
+  "enableLiveTvRoles": false,
+  "enableLiveTv": false,
+  "enableLiveTvManagement": false,
+  "liveTvRoles": [],
+  "liveTvManagementRoles": [],
+  "schemeOverride": "",
+  "portOverride": null
+}
+```
+
+### `preserveAdminPermissions` has the same behavior as OIDC and defaults to `false`.
 ---
 
 ## Account Linking Endpoints
