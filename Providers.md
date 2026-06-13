@@ -35,4 +35,4 @@ Any OIDC or SAML 2.0 compliant provider should work. The general requirements ar
 - Configurable ACS URL
 - Role attributes in assertions
 
-If you successfully configure a provider not listed here, please [contribute a guide](Contributing) by opening a pull request that updates `providers.md`.
+If you successfully configure a provider not listed here, please [contribute a guide](https://github.com/K0lin/jellyfin-plugin-sso/blob/main/CONTRIBUTING.md) by opening a pull request that updates `providers.md`.
