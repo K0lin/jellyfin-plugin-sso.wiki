@@ -3,6 +3,7 @@
 **Getting Started**
 - [Home](Home)
 - [Installation](Installation)
+- [Migration from Original Plugin](Migration)
 - [Quick Start](Quick-Start)
 
 **Configuration**
@@ -23,9 +24,9 @@
 **Reference**
 - [API Reference](API-Reference)
 - [Configuration Fields](Configuration-Fields)
-- [Security](https://github.com/K0lin/jellyfin-plugin-sso/blob/main/SECURITY.md)
+- [Security](Security)
 
 **Development**
 - [Build from Source](Build-from-Source)
-- [Contributing](https://github.com/K0lin/jellyfin-plugin-sso/blob/main/CONTRIBUTING.md)
+- [Contributing](Contributing)
 - [Troubleshooting](Troubleshooting)
