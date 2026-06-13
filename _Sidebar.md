@@ -3,7 +3,7 @@
 **Getting Started**
 - [Home](Home)
 - [Installation](Installation)
-- [Migration from Original Plugin](Migration)
+- [Migration from Original Plugin](Migrating)
 - [Quick Start](Quick-Start)
 
 **Configuration**
