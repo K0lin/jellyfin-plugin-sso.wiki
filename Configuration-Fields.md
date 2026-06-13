@@ -11,6 +11,7 @@ Complete reference for all configuration fields for both OIDC and SAML providers
 | `enableAllFolders` | bool | `false` | Grants access to all libraries. |
 | `enabledFolders` | string[] | `[]` | Library IDs to grant access to when `enableAllFolders` is false. |
 | `adminRoles` | string[] | `[]` | Roles that grant Jellyfin admin privileges. |
+| `preserveAdminPermissions` | bool | `false` | When true, SSO can grant admin privileges but will not revoke admin from existing admins if an admin role is missing. |
 | `roles` | string[] | `[]` | Required roles to allow login. Empty = allow all. |
 | `enableFolderRoles` | bool | `false` | Enables role-to-folder mapping. |
 | `folderRoleMapping` | FolderRoleMap[] | `[]` | List of role → folder mappings. |
