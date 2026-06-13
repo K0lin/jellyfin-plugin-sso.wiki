@@ -23,9 +23,9 @@
 **Reference**
 - [API Reference](API-Reference)
 - [Configuration Fields](Configuration-Fields)
-- [Security](Security)
+- [Security](https://github.com/K0lin/jellyfin-plugin-sso/blob/main/SECURITY.md)
 
 **Development**
 - [Build from Source](Build-from-Source)
-- [Contributing](Contributing)
+- [Contributing](https://github.com/K0lin/jellyfin-plugin-sso/blob/main/CONTRIBUTING.md)
 - [Troubleshooting](Troubleshooting)
