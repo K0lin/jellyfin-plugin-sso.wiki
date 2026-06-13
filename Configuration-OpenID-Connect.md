@@ -28,6 +28,7 @@ OpenID Connect (OIDC) is the recommended protocol. It can be configured entirely
 |-------|-------------|
 | **Roles** | Roles (one per line) that a user must have to be allowed to log in. Leave empty to allow all users. |
 | **Admin Roles** | Roles that grant Jellyfin administrator privileges. |
+| **Preserve Existing Admin Permissions** | When enabled, OIDC can grant administrator access from matching admin roles but will not revoke administrator access from accounts that already have it. Disabled by default, so OIDC admin roles are the strict source of truth. |
 | **Enable Role-Based Folder Access** | Maps specific roles to specific libraries (see [RBAC](RBAC)). |
 | **Folder Role Mapping** | List of role → folder mappings. |
 | **Enable Live TV RBAC** | Controls Live TV access per role. |
@@ -74,6 +75,13 @@ You can add multiple OIDC providers. Each must have a unique **Provider Name**. 
 ## Saving and Applying Changes
 
 After saving, a **Jellyfin server restart is required** for changes to take effect.
+
+## Administrator Permissions
+
+When **Enable Authorization by Plugin** is enabled, administrator status is managed from **Admin Roles** by default. If an existing administrator logs in and does not match an admin role, the plugin can revoke the administrator flag.
+
+Enable **Preserve Existing Admin Permissions** if you want OIDC logins to elevate matching users to administrator but never demote accounts that are already administrators. This is useful when role claims can be missing or parsed differently across providers, but it means OIDC is no longer the strict source of truth for administrator removal.
+
 
 ## Related Pages
 
