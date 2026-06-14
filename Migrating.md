@@ -56,6 +56,10 @@ Do **not** delete the `<jellyfin-config>/plugins/configurations/Jellyfin.Plugin.
 - Open the plugin settings page to verify your configuration loaded correctly.
 - Test a login through each configured SSO provider.
 
+## Known Problems
+
+- If the process gets stuck at the “restart” stage during the update, you need to delete the old plugin folder and then restart
+
 ## Rollback
 
 If you need to go back to the original plugin, simply replace the DLLs with the previous version's files. The configuration XML is forward and backward compatible.
