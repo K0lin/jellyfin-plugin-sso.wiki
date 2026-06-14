@@ -40,10 +40,6 @@ The SSO Authentication plugin enables single sign-on for Jellyfin, allowing user
 - SAML provider configuration requires the API (no UI yet)
 - A Jellyfin server restart is required after any configuration change
 
-## Known Problems
-
-- If the process gets stuck at the “restart” stage during the update, you need to delete the old plugin folder and then restart
-
 ## Quick Links
 
 - [Installation](Installation)
