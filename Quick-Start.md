@@ -33,23 +33,39 @@ Replace `<provider-name>` with whatever name you will give the provider (e.g. `a
 4. Click **Save**.
 5. **Restart Jellyfin**.
 
-## Step 3: Add the Login Button to the Jellyfin Web UI
+## Step 3: Add a Login Page SSO Button
 
-Edit your Jellyfin web config file (`config/web/config.json`) and add a custom menu link:
+Jellyfin Web does not support adding login-page buttons through `config.json` menu links. `menuLinks` only adds entries to the main menu after a user is already logged in.
 
-```json
-{
-  "customLinks": [
-    {
-      "name": "Sign in with SSO",
-      "url": "/sso/OID/start/<provider-name>",
-      "icon": "lock"
-    }
-  ]
+To add an SSO button to the login page, use the Jellyfin administration UI:
+
+1. Go to **Administration → General → Branding**.
+2. Add the following HTML to **Login disclaimer**, replacing `<provider-name>` and the domain:
+
+```html
+<form action="https://<your-jellyfin-domain>/sso/OID/start/<provider-name>">
+  <button class="raised block emby-button button-submit">
+    Sign in with SSO
+  </button>
+</form>
+```
+Users can now click **Sign in with SSO** on the Jellyfin login page.
+
+You can also modify the CSS to make the button look more consistent with the rest of the service.
+```css
+a.raised.emby-button {
+  padding: 0.9em 1em;
+  color: inherit !important;
+}
+
+.disclaimerContainer {
+  display: block;
 }
 ```
 
-Users can now click **Sign in with SSO** on the Jellyfin login page.
+At this link, you can see a discussion about the various ways to customize CSS. [Click HERE](https://github.com/9p4/jellyfin-plugin-sso/issues/16)
+
+_If you want to expose the self-service account linking page after login, use menuLinks instead. See [User Account Linking](https://github.com/K0lin/jellyfin-plugin-sso/wiki/User-Account-Linking)_
 
 ## Step 4: Test the Login
 
