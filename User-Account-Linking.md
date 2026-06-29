@@ -14,11 +14,13 @@ Users can manage their own links at:
 https://<your-jellyfin-domain>/SSOViews/linking
 ```
 
-To surface this page in the Jellyfin UI, add a custom menu link in `config/web/config.json`:
+To surface this page in the Jellyfin UI after login, add a custom menu link to the Jellyfin Web `config.json` file in the web client root.
+
+The path depends on your installation. For example, the official Docker image uses `/jellyfin/jellyfin-web/config.json`.
 
 ```json
 {
-  "customLinks": [
+  "menuLinks": [
     {
       "name": "Manage SSO Accounts",
       "url": "/SSOViews/linking",
@@ -27,6 +29,7 @@ To surface this page in the Jellyfin UI, add a custom menu link in `config/web/c
   ]
 }
 ```
+`menuLinks` adds entries to the main menu after a user is logged in. It does not add buttons to the login page.
 
 ### What Users Can Do
 
