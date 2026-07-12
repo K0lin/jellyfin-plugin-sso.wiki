@@ -40,6 +40,8 @@ Generate an API key in Jellyfin under **Administration → API Keys**.
   "enabled": true,
   "enableAuthorization": true,
   "enableAllFolders": false,
+  "enableContentDownloading": false,
+  "applyContentDownloadPermissionOnEveryLogin": false,
   "enabledFolders": [],
   "adminRoles": ["jellyfin-admins"],
   "preserveAdminPermissions": false,
@@ -68,6 +70,13 @@ Generate an API key in Jellyfin under **Administration → API Keys**.
 ```
 
 `preserveAdminPermissions` defaults to `false`. With the default strict behavior, admin status is removed when `enableAuthorization` is enabled and the login does not match an admin role. Set it to `true` to allow SSO roles to elevate administrators without demoting accounts that are already administrators.
+
+`enableContentDownloading` is nullable. Set it to `true` to allow media downloads,
+`false` to disable them, or `null` to preserve the current Jellyfin permission.
+The setting is applied only when `enableAuthorization` is enabled. By default it
+applies only to newly provisioned users; set
+`applyContentDownloadPermissionOnEveryLogin` to `true` to apply it to existing
+users on every SSO login.
 
 `overrideDefaultScopes` defaults to `false`. When disabled, `oidScopes` are
 added to `openid profile`. When enabled, `profile` is omitted but the required
@@ -120,6 +129,8 @@ For example, the API representation of a Twitch claim request is an escaped JSON
   "enabled": true,
   "enableAuthorization": true,
   "enableAllFolders": false,
+  "enableContentDownloading": false,
+  "applyContentDownloadPermissionOnEveryLogin": false,
   "enabledFolders": [],
   "adminRoles": ["jellyfin-admins"],
   "preserveAdminPermissions": false,
@@ -136,7 +147,10 @@ For example, the API representation of a Twitch claim request is an escaped JSON
 }
 ```
 
-### `preserveAdminPermissions` has the same behavior as OIDC and defaults to `false`.
+`preserveAdminPermissions` has the same behavior as OIDC and defaults to `false`.
+
+`enableContentDownloading` and `applyContentDownloadPermissionOnEveryLogin`
+have the same behavior as OIDC.
 ---
 
 ## Account Linking Endpoints
