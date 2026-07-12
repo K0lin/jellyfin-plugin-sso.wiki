@@ -21,6 +21,8 @@ OpenID Connect (OIDC) is the recommended protocol. It can be configured entirely
 | **Enable Authorization by Plugin** | When checked, the plugin manages user permissions on every login. When unchecked, permissions must be set manually in Jellyfin. |
 | **Enable All Folders** | Grants access to all Jellyfin libraries. When unchecked, only folders listed below are accessible. |
 | **Enabled Folders** | Specific libraries accessible to users logging in through this provider. |
+| **Content Download Permission** | Leave unchanged to preserve Jellyfin's current permission, or explicitly allow or disable media downloads. This setting requires **Enable Authorization by Plugin**. |
+| **Apply Content Download Permission on Every Login** | When disabled, the configured download permission applies only to users newly created through this provider. When enabled, it is also applied to existing users whenever they log in. |
 
 ### Roles and Folders
 
