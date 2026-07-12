@@ -9,6 +9,8 @@ Complete reference for all configuration fields for both OIDC and SAML providers
 | `enabled` | bool | `false` | Activates the provider. |
 | `enableAuthorization` | bool | `false` | Plugin manages Jellyfin permissions on every login. |
 | `enableAllFolders` | bool | `false` | Grants access to all libraries. |
+| `enableContentDownloading` | bool? | `null` | Content download permission. `null` preserves the existing Jellyfin permission; `true` allows downloads; `false` disables them. Requires `enableAuthorization`. |
+| `applyContentDownloadPermissionOnEveryLogin` | bool | `false` | When `enableContentDownloading` is set, applies it to existing users on every login. When false, it applies only to newly created users. |
 | `enabledFolders` | string[] | `[]` | Library IDs to grant access to when `enableAllFolders` is false. |
 | `adminRoles` | string[] | `[]` | Roles that grant Jellyfin admin privileges. |
 | `preserveAdminPermissions` | bool | `false` | When true, SSO can grant admin privileges but will not revoke admin from existing admins if an admin role is missing. |
