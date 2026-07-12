@@ -46,6 +46,8 @@ Generate an API key in Jellyfin under **Administration → API Keys**.
   "roles": ["jellyfin-users"],
   "roleClaim": "groups",
   "oidScopes": ["groups"],
+  "overrideDefaultScopes": false,
+  "oidAuthorizationParameters": "",
   "defaultUsernameClaim": "preferred_username",
   "avatarUrlFormat": "",
   "enableFolderRoles": false,
@@ -66,6 +68,24 @@ Generate an API key in Jellyfin under **Administration → API Keys**.
 ```
 
 `preserveAdminPermissions` defaults to `false`. With the default strict behavior, admin status is removed when `enableAuthorization` is enabled and the login does not match an admin role. Set it to `true` to allow SSO roles to elevate administrators without demoting accounts that are already administrators.
+
+`overrideDefaultScopes` defaults to `false`. When disabled, `oidScopes` are
+added to `openid profile`. When enabled, `profile` is omitted but the required
+`openid` scope remains included.
+
+`oidAuthorizationParameters` is a string containing a JSON object of
+provider-specific authorization parameters. It supports standard parameters such
+as `claims`, `prompt`, `login_hint`, `ui_locales`, and `acr_values`. Parameters
+that control client binding, redirect handling, scope, state, nonce, PKCE,
+resources, or request objects are rejected.
+
+For example, the API representation of a Twitch claim request is an escaped JSON string:
+
+```json
+{
+  "oidAuthorizationParameters": "{\"claims\":{\"id_token\":{\"preferred_username\":null,\"picture\":null}}}"
+}
+```
 
 ---
 
