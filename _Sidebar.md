@@ -20,6 +20,7 @@
 - [Google](Provider-Google)
 - [Pocket ID](Provider-Pocket-ID)
 - [Kanidm](Provider-Kanidm)
+- [Twitch](Provider-Twitch)
 
 **Reference**
 - [API Reference](API-Reference)
