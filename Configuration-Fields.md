@@ -33,7 +33,9 @@ Complete reference for all configuration fields for both OIDC and SAML providers
 | `oidClientId` | string | `""` | OAuth2 Client ID. |
 | `oidSecret` | string | `""` | OAuth2 Client Secret. |
 | `roleClaim` | string | `""` | Dot-separated path to the roles array in the token. |
-| `oidScopes` | string[] | `[]` | Additional OAuth2 scopes to request. |
+| `oidScopes` | string[] | `[]` | Scopes to request. By default they are added to `openid profile`; with `overrideDefaultScopes` they are added only to `openid`. |
+| `overrideDefaultScopes` | bool | `false` | Omits the default `profile` scope. The required `openid` scope is always included. |
+| `oidAuthorizationParameters` | string | `""` | JSON object of provider-specific authorization parameters. Security-critical OIDC parameters cannot be overridden. |
 | `defaultUsernameClaim` | string | `"preferred_username"` | Claim used as Jellyfin username. |
 | `avatarUrlFormat` | string | `""` | Avatar URL template with `@{claim}` substitution. |
 | `disableHttps` | bool | `false` | Disables HTTPS requirement for discovery endpoint. |
