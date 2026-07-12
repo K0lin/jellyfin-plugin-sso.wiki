@@ -12,6 +12,7 @@ The plugin has been tested with the following identity providers. Click a provid
 | [Pocket ID](Provider-Pocket-ID) | Yes | |
 | [Kanidm](Provider-Kanidm) | Yes | |
 | [Google](Provider-Google) | No | Requires `doNotValidateEndpoints: true`; usernames are numeric |
+| [Twitch](Provider-Twitch) | No |  Requires `overrideDefaultScopes: true`; Twitch supports `openid` but not `profile` |
 
 ## SAML Providers
 
