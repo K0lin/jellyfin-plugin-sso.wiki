@@ -42,9 +42,35 @@ OpenID Connect (OIDC) is the recommended protocol. It can be configured entirely
 | Field | Description | Example |
 |-------|-------------|---------|
 | **Role Claim** | Dot-separated path to the roles array in the ID token or UserInfo response. Use `\.` to escape a literal dot. | `realm_access.roles` (Keycloak), `groups` (Authelia) |
-| **Request Additional Scopes** | Extra OAuth2 scopes to request (one per line). Useful for fetching group claims. | `groups` |
+| **Override Default OIDC Scopes** | Uses the configured scopes instead of the default `profile` scope. The required `openid` scope is always included. Disabled by default. | Enable for Twitch |
+| **OIDC Scopes** | Scopes to request, one per line. By default these are added to `openid profile`; when overriding default scopes they are added only to `openid`. | `groups` |
+| **Additional OIDC Authorization Parameters (JSON)** | Provider-specific parameters sent to the authorization endpoint as a JSON object. Security-critical parameters cannot be overridden. | `{"prompt":"login"}` |
 | **Default Username Claim** | Claim used as the Jellyfin username. | `preferred_username` (default) |
 | **Avatar URL Format** | Template for the user's avatar URL. Use `@{claim_name}` to substitute a claim value. | `https://gravatar.com/avatar/@{email}` |
+
+### Custom Authorization Parameters
+
+Use **Additional OIDC Authorization Parameters (JSON)** for provider-specific
+front-channel parameters such as `claims`, `prompt`, `login_hint`,
+`ui_locales`, or `acr_values`.
+
+For example, request a display name and avatar in the ID token:
+
+```json
+{
+  "claims": {
+    "id_token": {
+      "preferred_username": null,
+      "picture": null
+    }
+  }
+}
+```
+
+The plugin rejects parameters that control the authentication flow or its
+security properties: `client_id`, `redirect_uri`, `response_type`, `scope`,
+`state`, `nonce`, `code_challenge`, `code_challenge_method`, `resource`,
+`request`, and `request_uri`.
 
 ### Security-Sensitive Options
 
